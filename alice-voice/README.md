@@ -7,7 +7,8 @@ then (later phases) read storybooks aloud in her voice with IndexTTS2.
 code only; `.gitignore` blocks audio, video, CSV/JSON outputs and `.env`.
 
 ## Status
-- Phase 1, step 0 `av fetch`: copies the videos from an Immich album, builds `manifest.csv`. Done.
+- Phase 1, step 0: `av scan` builds `manifest.csv` from videos you copy into `00_raw_videos/` (simplest).
+  `av fetch` is the alternative that pulls them from an Immich album via the API. Done.
 - Phase 1, step 1 `av extract`: full-quality mono WAV per video. Done.
 - Steps 2-7 (voice separation, diarization, Alice matching, transcription and
   clipping, quality scores, review page): next.
@@ -26,8 +27,11 @@ code only; `.gitignore` blocks audio, video, CSV/JSON outputs and `.env`.
 5. In Dockge, open the container's terminal (`>_` button → `bash`).
 
 ## Running
+Copy the videos into `00_raw_videos/` on the `alice-voice` SMB share (subfolders are fine).
+In Immich, select the videos and click Download; the browser download is the original file.
 ```
-av fetch            # copy album videos -> 00_raw_videos/, write manifest.csv
+av scan             # list the videos in 00_raw_videos/, write manifest.csv
+#   or: av fetch    # pull them from the Immich album instead (needs IMMICH_* in .env)
 av summary          # text-only overview (safe to paste into chat)
 av extract --limit 1   # timing test on one video
 av extract          # all included videos -> 01_audio/*.wav

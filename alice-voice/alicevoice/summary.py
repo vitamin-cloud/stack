@@ -10,11 +10,11 @@ from .common import AUDIO, is_included, read_manifest
 def main(args) -> None:
     rows = read_manifest()
     if not rows:
-        raise SystemExit("No manifest yet. Run `av fetch` first.")
+        raise SystemExit("No manifest yet. Run `av scan` (or `av fetch`) first.")
     inc = [r for r in rows if is_included(r)]
     hours = sum(float(r["duration_s"] or 0) for r in inc) / 3600
     years = Counter((r["recorded_at"] or "????")[:4] for r in inc)
-    print(f"Videos: {len(rows)} in album, {len(inc)} included, {hours:.2f} h of included footage")
+    print(f"Videos: {len(rows)} in manifest, {len(inc)} included, {hours:.2f} h of included footage")
     print("By year:", ", ".join(f"{y}: {n}" for y, n in sorted(years.items())))
     print("Audio formats:", dict(Counter(
         f"{r['audio_codec']}/{r['sample_rate']}Hz/{r['channels']}ch" for r in inc)))

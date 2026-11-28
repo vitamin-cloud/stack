@@ -55,7 +55,7 @@ def choose_mix(rms: np.ndarray, corr: float) -> str:
 
 
 def extract_one(video: Path, out: Path, overwrite: bool) -> dict:
-    row = {"file": video.name, "wav": out.name}
+    row = {"file": video.relative_to(RAW).as_posix(), "wav": out.name}
     if out.exists() and not overwrite:
         info = sf.info(str(out))
         return {**row, "sample_rate": info.samplerate, "duration_s": round(info.duration, 1),
@@ -101,6 +101,11 @@ def extract_one(video: Path, out: Path, overwrite: bool) -> dict:
             "silence_pct": round(100 * quiet / max(n, 1), 1), "status": "ok"}
 
 
+def wav_name(rel: str) -> str:
+    """Flatten subfolders into the name so same-named files don't collide."""
+    return Path(rel).with_suffix("").as_posix().replace("/", "__") + ".wav"
+
+
 def main(args) -> None:
     rows = [r for r in read_manifest() if is_included(r)]
     if args.only:
@@ -108,12 +113,12 @@ def main(args) -> None:
     if args.limit:
         rows = rows[: args.limit]
     if not rows:
-        raise SystemExit("Nothing to extract. Run `av fetch` first (or check include= in manifest.csv).")
+        raise SystemExit("Nothing to extract. Run `av scan` (or `av fetch`) first (or check include= in manifest.csv).")
     AUDIO.mkdir(parents=True, exist_ok=True)
 
     results = []
     with ProcessPoolExecutor(max_workers=args.jobs) as ex:
-        futs = {ex.submit(extract_one, RAW / r["file"], AUDIO / (Path(r["file"]).stem + ".wav"),
+        futs = {ex.submit(extract_one, RAW / r["file"], AUDIO / wav_name(r["file"]),
                           args.overwrite): r for r in rows}
         for i, f in enumerate(as_completed(futs), 1):
             r = futs[f]

@@ -12,6 +12,8 @@ def main() -> None:
     f.add_argument("--no-verify", action="store_true",
                    help="skip re-hashing files that are already downloaded")
 
+    sub.add_parser("scan", help="step 0 (no Immich): manifest from videos copied into 00_raw_videos/")
+
     e = sub.add_parser("extract", help="step 1: video -> full-quality mono WAV")
     e.add_argument("--jobs", type=int, default=max(1, min(4, (os.cpu_count() or 2) // 2)))
     e.add_argument("--limit", type=int, help="only the first N videos (for a timing test)")
@@ -23,6 +25,8 @@ def main() -> None:
     args = p.parse_args()
     if args.cmd == "fetch":
         from . import fetch as mod
+    elif args.cmd == "scan":
+        from . import scan as mod
     elif args.cmd == "extract":
         from . import extract as mod
     else:
