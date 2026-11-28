@@ -65,7 +65,9 @@ def main(args) -> None:
     MODELS.mkdir(parents=True, exist_ok=True)
     print(f"Loading {model} (first time downloads it to {MODELS}) ...")
     results = []
-    with tempfile.TemporaryDirectory(dir=VOCALS) as td:
+    # Scratch space inside the container: the NAS dataset (SMB preset) forbids
+    # chmod, which audio-separator's writer attempts. Final files go to the NAS.
+    with tempfile.TemporaryDirectory(prefix="alice-sep-") as td:
         sep = Separator(output_dir=td, model_file_dir=str(MODELS), output_format="WAV",
                         output_single_stem="Vocals", log_level=30)
         sep.load_model(model_filename=model)

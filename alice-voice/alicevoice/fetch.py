@@ -81,6 +81,14 @@ def sha1_b64(path: Path) -> str:
     return base64.b64encode(h.digest()).decode()
 
 
+def try_chmod(p: Path, mode: int) -> None:
+    """TrueNAS SMB-preset datasets forbid chmod; that's fine, skip it."""
+    try:
+        p.chmod(mode)
+    except PermissionError:
+        pass
+
+
 def dest_name(asset: dict) -> str:
     when = (asset.get("localDateTime") or asset.get("fileCreatedAt") or "")[:19]
     when = re.sub(r"[^0-9]", "", when)  # 20190704153000
@@ -110,12 +118,12 @@ def main(args) -> None:
             print(f"{label}: already here")
         else:
             if dest.exists():
-                dest.chmod(0o644)
+                try_chmod(dest, 0o644)
             print(f"{label}: downloading")
             got = im.download(a["id"], dest)
             if a.get("checksum") and got != a["checksum"]:
                 print(f"  WARNING: checksum mismatch for {dest.name}")
-        dest.chmod(0o444)  # originals are read-only from here on
+        try_chmod(dest, 0o444)  # read-only where the filesystem allows it
 
         row = {"asset_id": a["id"], "file": dest.name,
                "original_name": a.get("originalFileName", ""),
