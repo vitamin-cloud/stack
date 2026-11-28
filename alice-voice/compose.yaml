@@ -12,10 +12,10 @@ services:
     command: ["sleep", "infinity"]
     environment:
       - ALICE_DATA=/data
-      - IMMICH_URL=${IMMICH_URL}
-      - IMMICH_API_KEY=${IMMICH_API_KEY}
-      - IMMICH_ALBUM=${IMMICH_ALBUM}
-      - HF_TOKEN=${HF_TOKEN}
+      - IMMICH_URL=${IMMICH_URL:-}
+      - IMMICH_API_KEY=${IMMICH_API_KEY:-}
+      - IMMICH_ALBUM=${IMMICH_ALBUM:-}
+      - HF_TOKEN=${HF_TOKEN:-}
       - HF_HOME=/data/.cache/huggingface
     volumes:
       - ${ALICE_DATA}:/data
