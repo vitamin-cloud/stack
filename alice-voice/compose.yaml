@@ -6,7 +6,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
-    image: alice-voice:phase1
+    image: alice-voice:phase1b
     container_name: alice-voice
     restart: unless-stopped
     command: ["sleep", "infinity"]
@@ -17,6 +17,8 @@ services:
       - IMMICH_ALBUM=${IMMICH_ALBUM:-}
       - HF_TOKEN=${HF_TOKEN:-}
       - HF_HOME=/data/.cache/huggingface
+      - XDG_CACHE_HOME=/data/.cache
+      - TORCH_HOME=/data/.cache/torch
     volumes:
       - ${ALICE_DATA}:/data
     # Leave cores free for Jellyfin/Immich. Raise to "8" for overnight runs.

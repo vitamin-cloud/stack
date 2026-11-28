@@ -29,3 +29,23 @@ def main(args) -> None:
         clip = [float(r["clipped_pct"]) for r in ok if r.get("clipped_pct")]
         if clip:
             print(f"Clipping: {sum(c > 0.1 for c in clip)} files above 0.1% clipped samples")
+
+    for step, path, extra in (
+        ("Separated", AUDIO.parent / "02_vocals" / "separate_report.csv", "x_realtime"),
+        ("Diarized", AUDIO.parent / "03_diarization" / "diarize_report.csv", "x_realtime"),
+    ):
+        if not path.exists():
+            continue
+        with path.open(newline="") as f:
+            rep = list(csv.DictReader(f))
+        ok = [r for r in rep if r.get("status") == "ok"]
+        line = f"{step}: {len(ok)}/{len(inc)} files, errors: {len(rep) - len(ok)}"
+        speeds = [float(r[extra]) for r in ok if r.get(extra)]
+        if speeds:
+            line += f", speed {sum(speeds) / len(speeds):.2f}x real time"
+        if step == "Diarized" and ok:
+            spk = [int(r["speakers"]) for r in ok if r.get("speakers")]
+            ov = sum(float(r["overlap_s"] or 0) for r in ok)
+            sp = sum(float(r["speech_s"] or 0) for r in ok)
+            line += f", speakers per video {min(spk)}-{max(spk)}, overlap {100 * ov / max(sp, 1):.0f}% of speech"
+        print(line)

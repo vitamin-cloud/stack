@@ -1,5 +1,16 @@
-# Phase 1, steps 0-1 (fetch + extract). Heavier ML deps (torch, separation,
-# WhisperX, pyannote) are added when those steps land.
+# CPU-only PyTorch (no multi-GB CUDA libraries).
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchaudio==2.5.1+cpu
+
 numpy>=1.26,<3
 soundfile>=0.12
 requests>=2.31
+
+# Step 2: voice / music separation (UVR models)
+audio-separator[cpu]==0.48.0
+# Step 3: diarization; step 5: transcription + word alignment
+pyannote.audio==3.3.2
+whisperx==3.4.2
+# transformers 5 needs torch>=2.6, which pyannote 3.3 doesn't support yet
+transformers>=4.45,<4.50

@@ -65,3 +65,8 @@ def audio_info(path: Path) -> dict:
                         channels=str(s.get("channels", "")))
             break
     return info
+
+
+def wav_name(rel: str) -> str:
+    """WAV name for a video path; subfolders are flattened so names don't collide."""
+    return Path(rel).with_suffix("").as_posix().replace("/", "__") + ".wav"

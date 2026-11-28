@@ -20,6 +20,23 @@ def main() -> None:
     e.add_argument("--only", help="only videos whose filename contains this text")
     e.add_argument("--overwrite", action="store_true")
 
+    t = max(1, (os.cpu_count() or 2) - 2)
+    sp = sub.add_parser("separate", help="step 2: remove music/noise, keep voices")
+    sp.add_argument("--best", action="store_true", help="higher quality, ~10-25x slower (BS-RoFormer)")
+    sp.add_argument("--model", help="any audio-separator model filename")
+    sp.add_argument("--threads", type=int, default=t)
+    sp.add_argument("--limit", type=int)
+    sp.add_argument("--only")
+    sp.add_argument("--overwrite", action="store_true")
+
+    d = sub.add_parser("diarize", help="step 3: who spoke when (pyannote)")
+    d.add_argument("--source", choices=["vocals", "raw"], default="vocals")
+    d.add_argument("--max-speakers", type=int)
+    d.add_argument("--threads", type=int, default=t)
+    d.add_argument("--limit", type=int)
+    d.add_argument("--only")
+    d.add_argument("--overwrite", action="store_true")
+
     sub.add_parser("summary", help="text-only progress summary, safe to share")
 
     args = p.parse_args()
@@ -27,6 +44,10 @@ def main() -> None:
         from . import fetch as mod
     elif args.cmd == "scan":
         from . import scan as mod
+    elif args.cmd == "separate":
+        from . import separate as mod
+    elif args.cmd == "diarize":
+        from . import diarize as mod
     elif args.cmd == "extract":
         from . import extract as mod
     else:

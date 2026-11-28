@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from .common import AUDIO, RAW, is_included, read_manifest
+from .common import AUDIO, RAW, is_included, read_manifest, wav_name
 
 BLOCK = 48000 * 30  # 30 s blocks keep memory flat for long videos
 REPORT_FIELDS = ["file", "wav", "sample_rate", "src_channels", "mix", "duration_s",
@@ -99,11 +99,6 @@ def extract_one(video: Path, out: Path, overwrite: bool) -> dict:
             "rms_dbfs": db(np.sqrt(ss / max(n, 1))), "peak_dbfs": db(peak),
             "clipped_pct": round(100 * clipped / max(n, 1), 3),
             "silence_pct": round(100 * quiet / max(n, 1), 1), "status": "ok"}
-
-
-def wav_name(rel: str) -> str:
-    """Flatten subfolders into the name so same-named files don't collide."""
-    return Path(rel).with_suffix("").as_posix().replace("/", "__") + ".wav"
 
 
 def main(args) -> None:

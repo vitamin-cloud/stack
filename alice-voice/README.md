@@ -10,8 +10,9 @@ code only; `.gitignore` blocks audio, video, CSV/JSON outputs and `.env`.
 - Phase 1, step 0: `av scan` builds `manifest.csv` from videos you copy into `00_raw_videos/` (simplest).
   `av fetch` is the alternative that pulls them from an Immich album via the API. Done.
 - Phase 1, step 1 `av extract`: full-quality mono WAV per video. Done.
-- Steps 2-7 (voice separation, diarization, Alice matching, transcription and
-  clipping, quality scores, review page): next.
+- Phase 1, step 2 `av separate`: removes music/noise, keeps voices (MDX-Net; `--best` = BS-RoFormer). Done.
+- Phase 1, step 3 `av diarize`: who spoke when + overlaps + per-speaker voice embeddings (pyannote 3.1). Done.
+- Steps 4-7 (Alice matching, transcription and clipping, quality scores, review page): next.
 
 ## One-time setup (TrueNAS + Dockge)
 1. **Data folder:** create `/mnt/<pool>/alice-voice` (a dataset later; we'll move it).
@@ -35,6 +36,8 @@ av scan             # list the videos in 00_raw_videos/, write manifest.csv
 av summary          # text-only overview (safe to paste into chat)
 av extract --limit 1   # timing test on one video
 av extract          # all included videos -> 01_audio/*.wav
+av separate --limit 1   # timing test; then `av separate` for all
+av diarize --limit 1    # needs HF_TOKEN in .env; then `av diarize`
 av summary
 ```
 Everything can be re-run safely. Finished files are skipped, and the
