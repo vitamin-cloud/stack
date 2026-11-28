@@ -43,6 +43,12 @@ av summary
 Everything can be re-run safely. Finished files are skipped, and the
 `include` / `notes` columns you edit in `manifest.csv` are kept.
 
+## Updating the code
+`av update` downloads the latest version of this folder from GitHub into the
+stack folder (needs `GITHUB_TOKEN` in `.env`: a fine-grained token with
+read-only *Contents* access to this repo only). Code changes are live at once;
+if libraries changed it says so, and you click **Deploy** in Dockge.
+
 ## Data layout (on the NAS, never in git)
 ```
 alice-voice/

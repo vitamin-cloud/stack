@@ -6,6 +6,7 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+    # Bump this tag whenever requirements.txt or the Dockerfile change, so Deploy rebuilds.
     image: alice-voice:phase1b
     container_name: alice-voice
     restart: unless-stopped
@@ -16,10 +17,13 @@ services:
       - IMMICH_API_KEY=${IMMICH_API_KEY:-}
       - IMMICH_ALBUM=${IMMICH_ALBUM:-}
       - HF_TOKEN=${HF_TOKEN:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
       - HF_HOME=/data/.cache/huggingface
       - XDG_CACHE_HOME=/data/.cache
       - TORCH_HOME=/data/.cache/torch
     volumes:
       - ${ALICE_DATA}:/data
+      # This stack's own folder, so `av update` can refresh the code in place.
+      - ${ALICE_STACK_DIR:-/mnt/tank/stacks/alice-voice}:/stack
     # Leave cores free for Jellyfin/Immich. Raise to "8" for overnight runs.
     cpus: "6"

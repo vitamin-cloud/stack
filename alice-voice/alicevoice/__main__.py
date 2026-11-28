@@ -37,6 +37,9 @@ def main() -> None:
     d.add_argument("--only")
     d.add_argument("--overwrite", action="store_true")
 
+    u = sub.add_parser("update", help="download the latest code from GitHub")
+    u.add_argument("--force", action="store_true")
+
     sub.add_parser("summary", help="text-only progress summary, safe to share")
 
     args = p.parse_args()
@@ -44,6 +47,8 @@ def main() -> None:
         from . import fetch as mod
     elif args.cmd == "scan":
         from . import scan as mod
+    elif args.cmd == "update":
+        from . import update as mod
     elif args.cmd == "separate":
         from . import separate as mod
     elif args.cmd == "diarize":
