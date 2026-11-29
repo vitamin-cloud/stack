@@ -3,8 +3,12 @@
 Tools to build a clean voice dataset of Alice from pre-surgery home videos,
 then (later phases) read storybooks aloud in her voice with IndexTTS2.
 
-**Rules:** all voice data stays on the NAS under `ALICE_DATA`. This repo holds
-code only; `.gitignore` blocks audio, video, CSV/JSON outputs and `.env`.
+**Rules:** raw videos, extracted audio and the clip dataset stay on the NAS under
+`ALICE_DATA`. This repo holds code only; `.gitignore` blocks audio, video,
+CSV/JSON outputs and `.env`.
+Exception (owner's decision, 2026-11-29): selected *generated* samples, and the
+reference clips used to make them, may be published in a private claude.ai
+artifact for family listening and comparison.
 
 ## Status
 - Phase 1, step 0: `av scan` builds `manifest.csv` from videos you copy into `00_raw_videos/` (simplest).
