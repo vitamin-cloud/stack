@@ -40,6 +40,8 @@ def main() -> None:
     u = sub.add_parser("update", help="download the latest code from GitHub")
     u.add_argument("--force", action="store_true")
 
+    sub.add_parser("check", help="test the Hugging Face token and model access")
+
     sub.add_parser("summary", help="text-only progress summary, safe to share")
 
     args = p.parse_args()
@@ -47,6 +49,8 @@ def main() -> None:
         from . import fetch as mod
     elif args.cmd == "scan":
         from . import scan as mod
+    elif args.cmd == "check":
+        from . import check as mod
     elif args.cmd == "update":
         from . import update as mod
     elif args.cmd == "separate":
