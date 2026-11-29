@@ -92,10 +92,10 @@ def main(args) -> None:
     print(f"Loading {PIPELINE} ...")
     try:
         pipe = Pipeline.from_pretrained(PIPELINE, use_auth_token=token)
+    except ModuleNotFoundError as e:
+        raise SystemExit(f"Could not load the model: missing library ({e}). Run `av update`, then rebuild.")
     except Exception as e:
-        raise SystemExit(f"Could not load the model: {e}\nCheck that HF_TOKEN is right and that you "
-                         "accepted the terms on huggingface.co/pyannote/segmentation-3.0 and "
-                         "huggingface.co/pyannote/speaker-diarization-3.1.")
+        raise SystemExit(f"Could not load the model: {e}\nRun `av check` to test the token and model access.")
     if pipe is None:
         raise SystemExit("Model access refused: accept the terms on huggingface.co/pyannote/"
                          "segmentation-3.0 and /speaker-diarization-3.1 with the token's account.")

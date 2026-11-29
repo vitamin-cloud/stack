@@ -11,6 +11,7 @@ requests>=2.31
 audio-separator[cpu]==0.48.0
 # Step 3: diarization; step 5: transcription + word alignment
 pyannote.audio==3.3.2
+matplotlib  # imported by pyannote at load time
 whisperx==3.4.2
 # transformers 5 needs torch>=2.6, which pyannote 3.3 doesn't support yet
 transformers>=4.45,<4.50

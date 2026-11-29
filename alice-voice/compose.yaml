@@ -7,7 +7,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
     # Bump this tag whenever requirements.txt or the Dockerfile change, so Deploy rebuilds.
-    image: alice-voice:phase1b
+    image: alice-voice:phase1c
     container_name: alice-voice
     restart: unless-stopped
     command: ["sleep", "infinity"]
